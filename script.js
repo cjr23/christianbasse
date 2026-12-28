@@ -8,6 +8,7 @@ const PHOTO = "photo.jpg"; // fichier de ce dossier ; vide = initiales CB
 const LIENS = [
   { place: "haut", icone: "whatsapp", nom: "Voir le catalogue WhatsApp", url: "https://wa.me/c/33662695606", plein: true },
   { place: "haut", icone: "boutique", nom: "Boutique Chogan", url: "https://www.chogangroupspa.com/referral/CHR4A57CE/FR" },
+  { place: "haut", icone: "equipe", nom: "Devenir consultant(e)", url: "https://www.chogangroupspa.com/registration_consultant/CHR4A57CE" },
   { place: "reseaux", icone: "instagram", nom: "Instagram", url: "https://www.instagram.com/christianebasse" },
   { place: "reseaux", icone: "facebook", nom: "Facebook", url: "https://www.facebook.com/share/1AbCP5Vys5/" },
   { place: "equipe", icone: "equipe", nom: "Devenir consultant(e)", url: "https://www.chogangroupspa.com/registration_consultant/CHR4A57CE", plein: true }
