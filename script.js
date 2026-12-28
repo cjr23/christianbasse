@@ -1,9 +1,8 @@
 /* ------------------------------------------------------------------
-   À MODIFIER : la photo, les liens et les produits de Christiane.
+   À MODIFIER : les liens et les produits de Christiane.
+   Pour changer son portrait, remplacez le fichier photo.jpg.
    ------------------------------------------------------------------ */
-const PHOTO = "photo.jpg"; // fichier de ce dossier ; vide = initiales CB
-
-// place : "haut" (gros boutons), "reseaux" (sous les boutons) ou "equipe" (bande verte)
+// place : "haut" (gros boutons), "reseaux" (sous les boutons) ou "equipe" (bloc bleu)
 // icone : whatsapp, boutique, equipe, instagram ou facebook
 const LIENS = [
   { place: "haut", icone: "whatsapp", nom: "Voir le catalogue WhatsApp", url: "https://wa.me/c/33662695606", plein: true },
@@ -80,19 +79,11 @@ UNIVERS.forEach(({ nom, detail, photo }, rang) => {
   image.alt = "";
   image.src = photo;
   cadre.append(image);
-  carte.append(cadre, creer("strong", "", nom), creer("span", "detail", detail));
+  const texte = creer("div", "texte");
+  texte.append(creer("strong", "", nom), creer("span", "detail", detail));
+  carte.append(cadre, texte);
   ajouter(document.getElementById("univers"), carte);
 });
-
-// La photo ne remplace les initiales que si elle se charge correctement.
-if (PHOTO) {
-  const photo = document.getElementById("photo");
-  photo.addEventListener("load", () => {
-    photo.setAttribute("visibility", "visible");
-    document.querySelector(".flacon").setAttribute("aria-label", "Photo de Christiane Basse");
-  });
-  photo.setAttribute("href", PHOTO);
-}
 
 // Partage natif sur mobile, copie du lien ailleurs.
 const statut = document.getElementById("statut");

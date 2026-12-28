@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Christiane Basse | Chogan</title>
   <meta name="description" content="Christiane Basse, consultante Chogan : parfums, soins, maquillage, maison et compléments alimentaires. Catalogue WhatsApp, boutique en ligne, Instagram et Facebook.">
-  <meta name="theme-color" content="#1549a6">
+  <meta name="theme-color" content="#0c5a40">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://christiane-basse.vercel.app/">
   <meta property="og:title" content="Christiane Basse, consultante Chogan">
@@ -15,29 +15,12 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="entete">
-    <div class="cadre">
-      <div class="identite">
+  <div class="page">
+    <header class="profil">
+      <img id="photo" class="portrait" src="photo.jpg" alt="Portrait de Christiane Basse" width="612" height="706">
+      <div class="contenu">
         <h1>Christiane Basse</h1>
         <p class="role">Consultante Chogan</p>
-      </div>
-
-      <!-- Flacon : affiche les initiales, ou la photo définie dans script.js -->
-      <svg class="flacon" viewBox="19 2 162 251" role="img" aria-label="Flacon de parfum aux initiales de Christiane Basse">
-        <defs>
-          <clipPath id="interieur"><rect x="22" y="70" width="156" height="180" rx="20"/></clipPath>
-        </defs>
-        <rect class="bouchon" x="74" y="4" width="52" height="44" rx="4"/>
-        <rect class="col" x="86" y="51" width="28" height="16"/>
-        <g clip-path="url(#interieur)">
-          <rect class="verre" x="22" y="70" width="156" height="180"/>
-          <text id="initiales" x="100" y="180" text-anchor="middle">CB</text>
-          <image id="photo" x="22" y="70" width="156" height="180" preserveAspectRatio="xMidYMid slice" visibility="hidden"/>
-        </g>
-        <rect class="contour" x="22" y="70" width="156" height="180" rx="20"/>
-      </svg>
-
-      <div class="actions">
         <p class="intro">Dites-moi quels parfums vous aimez, je vous aide à choisir.</p>
         <nav aria-label="Liens de Christiane Basse">
           <ul id="liens-haut" class="boutons"></ul>
@@ -51,31 +34,22 @@
         <p id="statut" class="statut" role="status"></p>
         <noscript><p>Activez JavaScript pour afficher les liens.</p></noscript>
       </div>
-    </div>
+    </header>
 
-    <svg class="vague" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-      <path class="vague-verte" d="M0 52C240 4 480 4 720 44s480 44 720 0v68H0z"/>
-      <path class="vague-blanche" d="M0 84c240-44 480-40 720-4s480 36 720-6v46H0z"/>
-    </svg>
-  </header>
+    <main>
+      <section aria-labelledby="titre-produits">
+        <h2 id="titre-produits">Ce que je propose</h2>
+        <p class="aide">Touchez une carte pour m’écrire sur WhatsApp.</p>
+        <ul id="univers" class="vitrine"></ul>
+      </section>
 
-  <main>
-    <section class="cadre produits" aria-labelledby="titre-produits">
-      <h2 id="titre-produits">Ce que je propose</h2>
-      <p class="aide">Touchez une photo pour m’écrire sur WhatsApp.</p>
-      <ul id="univers" class="vitrine"></ul>
-    </section>
-
-    <section class="equipe" aria-labelledby="titre-equipe">
-      <div class="cadre">
-        <div>
-          <h2 id="titre-equipe">Envie de vendre Chogan, vous aussi ?</h2>
-          <p>L’inscription se fait sur le site de Chogan, avec mon parrainage.</p>
-        </div>
+      <section class="equipe" aria-labelledby="titre-equipe">
+        <h2 id="titre-equipe">Envie de vendre Chogan, vous aussi ?</h2>
+        <p>L’inscription se fait sur le site de Chogan, avec mon parrainage.</p>
         <ul id="liens-equipe" class="boutons"></ul>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <script src="script.js"></script>
 </body>

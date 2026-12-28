@@ -1,12 +1,13 @@
 :root {
   --blanc: #ffffff;
-  --encre: #0c2442;
-  --encre-douce: #4c5f78;
+  --encre: #0b2a22;
+  --encre-douce: #48625a;
+  --vert: #0c5a40;
+  --menthe: #a5e3c6;
+  --menthe-pale: #dff3e9;
   --bleu: #1549a6;
-  --bleu-pale: #e4edfb;
-  --vert: #137a55;
-  --menthe: #8fd6b6;
-  --arrondi: 1rem;
+  --bleu-pale: #dde8fa;
+  --arrondi: 1.25rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -20,58 +21,45 @@ body {
 
 h1, h2, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
-h1, h2 { font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
-h2 { font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.1; }
+h1, h2 { font-weight: 700; letter-spacing: -0.035em; text-wrap: balance; }
+h2 { font-size: clamp(1.875rem, 4vw, 2.75rem); line-height: 1.08; }
 
-.cadre { width: min(100% - 2.5rem, 60rem); margin-inline: auto; }
-
-/* En-tête */
-.entete { background: var(--bleu); color: var(--blanc); }
-.entete .cadre {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 7.5rem;
-  gap: 1.5rem 1rem;
-  align-items: center;
-  padding-top: 2rem;
+/* Profil : le portrait se fond dans le panneau vert */
+.profil { position: relative; background: var(--vert); color: var(--blanc); }
+.portrait {
+  display: block;
+  width: 100%;
+  height: 25rem;
+  object-fit: cover;
+  object-position: 50% 12%;
+  -webkit-mask-image: linear-gradient(#000 62%, transparent);
+  mask-image: linear-gradient(#000 62%, transparent);
 }
-h1 { font-size: clamp(2rem, 10.5vw, 3.25rem); line-height: 1; }
-.role { margin-top: 0.75rem; color: var(--menthe); font-weight: 600; }
-.intro { max-width: 30ch; font-size: 1.1875rem; line-height: 1.4; text-wrap: balance; }
-.actions { grid-column: 1 / -1; }
-
-.flacon { display: block; width: 100%; height: auto; }
-.bouchon { fill: var(--menthe); }
-.col, .verre { fill: var(--blanc); }
-.contour { fill: none; stroke: var(--blanc); stroke-width: 6; }
-#initiales { fill: var(--bleu); font-size: 58px; font-weight: 600; }
-
-.vague { display: block; width: 100%; height: clamp(4rem, 9vw, 8rem); margin-bottom: -2px; background: linear-gradient(transparent 92%, var(--blanc) 92%); }
-.vague-verte { fill: var(--vert); }
-.vague-blanche { fill: var(--blanc); }
+.contenu { position: relative; max-width: 32rem; margin: -5.5rem auto 0; padding: 0 1.25rem 1.75rem; }
+h1 { font-size: clamp(2.75rem, 14vw, 3.75rem); line-height: 0.95; }
+.role { margin-top: 0.75rem; color: var(--menthe); font-size: 1.125rem; font-weight: 600; }
+.intro { margin-top: 0.5rem; max-width: 32ch; }
 
 /* Liens */
-.boutons { display: grid; gap: 0.75rem; }
-.actions .boutons { margin-top: 1.25rem; }
+.boutons { display: grid; gap: 0.6rem; margin-top: 1.25rem; }
 .bouton {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
+  gap: 0.8rem;
   min-height: 3.5rem;
-  padding: 0.75rem clamp(0.75rem, 4vw, 1.5rem);
-  border: 2px solid var(--blanc);
+  padding: 0.75rem 1rem;
   border-radius: 0.875rem;
+  background: rgb(255 255 255 / 0.13);
   color: var(--blanc);
   font-weight: 600;
-  text-align: center;
   text-decoration: none;
   transition: background-color 0.15s, color 0.15s;
 }
-.bouton.plein { background: var(--blanc); color: var(--bleu); }
-.bouton:hover { background: var(--menthe); border-color: var(--menthe); color: var(--encre); }
-.bouton svg, .reseau svg { flex: none; width: 1.5rem; height: 1.5rem; }
+.bouton.plein { background: var(--menthe); color: var(--encre); }
+.bouton:hover { background: var(--blanc); color: var(--encre); }
+.bouton svg { flex: none; width: 1.5rem; height: 1.5rem; }
 
-.reseaux { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.75rem; }
+.reseaux { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: 0.75rem; }
 .reseau {
   display: flex;
   align-items: center;
@@ -86,23 +74,27 @@ h1 { font-size: clamp(2rem, 10.5vw, 3.25rem); line-height: 1; }
   text-decoration: none;
   cursor: pointer;
 }
-.reseau svg { width: 1.375rem; height: 1.375rem; color: var(--menthe); }
+.reseau svg { flex: none; width: 1.375rem; height: 1.375rem; color: var(--menthe); }
 .reseau:hover span { text-decoration: underline; text-underline-offset: 0.25em; }
 .statut { overflow-wrap: anywhere; font-size: 0.9375rem; }
 .statut:empty { display: none; }
 
 /* Produits */
-.produits { padding-block: 1.5rem 4rem; }
+main { max-width: 34.5rem; margin-inline: auto; padding: 2.5rem 1.25rem 1.25rem; }
 .aide { margin-top: 0.5rem; color: var(--encre-douce); }
-.vitrine {
+.vitrine { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+.famille {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem 1rem;
-  margin-top: 1.75rem;
+  grid-template-columns: clamp(6.75rem, 36vw, 8.5rem) minmax(0, 1fr);
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--arrondi);
+  background: var(--menthe-pale);
+  color: inherit;
+  text-decoration: none;
 }
-.vitrine li:first-child { grid-column: span 2; }
-.famille { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
-.photo { overflow: hidden; aspect-ratio: 1; border-radius: var(--arrondi); background: var(--bleu-pale); }
+.vitrine li:nth-child(odd) .famille { background: var(--bleu-pale); }
+.photo { overflow: hidden; min-height: 8.5rem; }
 .photo img {
   display: block;
   width: 100%;
@@ -111,42 +103,54 @@ h1 { font-size: clamp(2rem, 10.5vw, 3.25rem); line-height: 1; }
   object-position: 50% 65%;
   transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-/* Les photos de parfums ont un fond blanc : il prend ici la teinte de la vignette. */
-.vedette .photo { aspect-ratio: 2; }
+.texte { align-self: center; padding: 1rem; }
+.famille strong { display: block; font-size: 1.25rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.famille .detail { display: block; margin-top: 0.3rem; color: var(--encre-douce); font-size: 0.9375rem; line-height: 1.4; }
+.vedette { grid-template-columns: 1fr; }
+/* Le fond blanc des photos de parfums prend la teinte de la carte. */
+.vedette .photo { aspect-ratio: 2.1; min-height: 0; }
 .vedette .photo img { object-fit: contain; object-position: center; mix-blend-mode: multiply; }
-.famille strong { margin-top: 0.8rem; font-size: 1.125rem; font-weight: 600; line-height: 1.25; }
-.vedette strong { font-size: 1.5rem; letter-spacing: -0.02em; }
-.famille .detail { margin-top: 0.2rem; color: var(--encre-douce); font-size: 0.9375rem; line-height: 1.4; }
-.famille:hover strong { color: var(--bleu); }
+.vedette .texte { padding-top: 0.25rem; }
+.vedette strong { font-size: 1.75rem; }
+.famille:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 .famille:hover img { transform: scale(1.04); }
 
 /* Inscription */
-.equipe { background: var(--vert); color: var(--blanc); }
-.equipe .cadre { display: grid; gap: 1.75rem; padding-block: 3rem; }
+.equipe { margin-top: 0.75rem; padding: 1.75rem 1.5rem; border-radius: var(--arrondi); background: var(--bleu); color: var(--blanc); }
 .equipe p { margin-top: 0.6rem; }
+.equipe .bouton { justify-content: center; }
 
-:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
-.entete :focus-visible, .equipe :focus-visible { outline-color: var(--menthe); }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; }
+.profil :focus-visible, .equipe :focus-visible { outline-color: var(--blanc); }
 
-@media (min-width: 48rem) {
-  .entete .cadre {
-    grid-template-columns: minmax(0, 1fr) 17rem;
-    gap: 1.75rem 4rem;
-    padding-top: 3.5rem;
-  }
-  h1 { font-size: clamp(3.5rem, 8.5vw, 5.75rem); }
-  .role { font-size: 1.25rem; }
-  .identite { align-self: end; }
-  .actions { grid-column: 1; align-self: start; }
-  .flacon { grid-column: 2; grid-row: 1 / span 2; position: relative; z-index: 1; margin-bottom: -3.5rem; }
-  .actions .boutons { grid-template-columns: repeat(2, max-content); }
+@media (min-width: 60rem) {
+  .page { display: grid; grid-template-columns: clamp(24rem, 34vw, 34rem) minmax(0, 1fr); }
+  .profil { min-height: 100vh; }
+  .portrait { height: clamp(22rem, 100vh - 29rem, 40vw); object-position: 50% 20%; }
+  .contenu { width: 100%; margin-top: -4rem; padding: 0 2.25rem 1.25rem; }
+  h1 { font-size: 3.5rem; }
 
-  .produits { padding-block: 2.5rem 5.5rem; }
-  .vitrine { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem 1.5rem; }
-  .photo { aspect-ratio: 4 / 3; }
-  .vedette .photo { position: relative; flex: 1; aspect-ratio: auto; }
-  .vedette .photo img { position: absolute; inset: 0; }
-  .equipe .cadre { grid-template-columns: 1fr auto; align-items: center; padding-block: 4rem; }
+  main { width: 100%; max-width: 72rem; margin: 0 auto; padding: 3.5rem clamp(2rem, 4vw, 4rem); }
+  .vitrine { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .vitrine li:first-child { grid-column: 1 / -1; }
+  .famille { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .photo { aspect-ratio: 1.6; }
+  .texte { align-self: start; padding: 1.1rem 1.35rem 1.4rem; }
+  .vitrine li:nth-child(4n + 1) .famille, .vitrine li:nth-child(4n) .famille { background: var(--bleu-pale); }
+  .vitrine li:nth-child(4n + 2) .famille, .vitrine li:nth-child(4n + 3) .famille { background: var(--menthe-pale); }
+  .vedette { grid-template-columns: 1.7fr 1fr; grid-template-rows: auto; }
+  .vedette .photo { aspect-ratio: 1.9; }
+  .vedette .texte { align-self: end; padding: 1.75rem; }
+  .vedette strong { font-size: 2.25rem; }
+
+  .equipe { display: grid; grid-template-columns: 1fr auto; gap: 0 2rem; margin-top: 1rem; padding: 2.25rem; }
+  .equipe h2 { font-size: 1.875rem; }
+  .equipe .boutons { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
+}
+
+/* Le panneau ne reste fixe que si l'écran est assez haut pour tout montrer. */
+@media (min-width: 60rem) and (min-height: 48rem) {
+  .profil { position: sticky; top: 0; align-self: start; height: 100vh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
