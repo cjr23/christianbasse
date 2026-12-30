@@ -24,13 +24,16 @@ const LIENS = [
   { place: "equipe", icone: "equipe", nom: "Devenir consultant(e)", url: "https://www.chogangroupspa.com/registration_consultant/CHR4A57CE", plein: true }
 ];
 
-// Pour changer une photo, remplacez le fichier ou son nom. La première famille est mise en avant.
-const UNIVERS = [
-  { nom: "Parfums", detail: "Femme et homme, recharges 15 ml et étuis de poche", photo: "parfums.jpg" },
-  { nom: "Soins", detail: "Visage, corps, cheveux et solaires", photo: "soins.jpg" },
-  { nom: "Maquillage", detail: "Yeux, visage, lèvres et ongles", photo: "maquillage.jpg" },
-  { nom: "Maison", detail: "Entretien, bougies et parfums d’ambiance", photo: "maison.jpg" },
-  { nom: "Compléments alimentaires", detail: "Gels, gélules et aloe vera à boire", photo: "complements.jpg" }
+// Les gammes. Pour changer une photo, remplacez le fichier ou son nom.
+const GAMMES = [
+  { nom: "Parfums femme", detail: "Extraits Olfazeta, floraux ou gourmands", photo: "vitrine/gamme-femme.webp" },
+  { nom: "Parfums homme", detail: "Extraits Olfazeta, boisés ou épicés", photo: "vitrine/gamme-homme.webp" },
+  { nom: "Recharges 15 ml", detail: "Le format à glisser dans le sac", photo: "vitrine/gamme-recharges.webp" },
+  { nom: "Soins Aurodhea", detail: "Visage, corps, cheveux et solaires", photo: "soins.jpg" },
+  { nom: "Maquillage", detail: "Yeux, teint, lèvres et ongles", photo: "maquillage.jpg" },
+  { nom: "Maison Brilhome", detail: "Les produits d’entretien", photo: "maison.jpg" },
+  { nom: "Bougies et ambiance", detail: "Bougies et parfums d’intérieur", photo: "vitrine/gamme-bougies.webp" },
+  { nom: "Bien-être", detail: "Huiles Lolûm et compléments SuppleFit", photo: "complements.jpg" }
 ];
 
 // Le carrousel 3D du haut de page. Les images sont dans le dossier vitrine.
@@ -105,8 +108,8 @@ for (const { place, icone, nom, url, plein } of LIENS) {
   ajouter(document.getElementById(`liens-${place}`), lien, place === "reseaux" ? boutonPartager.parentElement : null);
 }
 
-UNIVERS.forEach(({ nom, detail, photo }, rang) => {
-  const carte = creer("div", rang === 0 ? "famille vedette" : "famille");
+for (const { nom, detail, photo } of GAMMES) {
+  const carte = creer("div", "famille");
   const cadre = creer("div", "photo");
   const image = creer("img");
   image.alt = "";
@@ -119,12 +122,12 @@ UNIVERS.forEach(({ nom, detail, photo }, rang) => {
   boutique.textContent = nom;
   titre.append(boutique);
   const demande = creerLien(ecrire(`Bonjour Christiane, je suis intéressé(e) par vos produits Chogan : ${nom}. Pouvons-nous en discuter ?`), "demande");
-  remplir(demande, "whatsapp", "Je suis intéressé(e)");
-  demande.setAttribute("aria-label", `Je suis intéressé(e) par ${nom} : écrire à Christiane sur WhatsApp`);
+  remplir(demande, "whatsapp", "Intéressé(e)");
+  demande.setAttribute("aria-label", `Intéressé(e) par ${nom} : écrire à Christiane sur WhatsApp`);
   texte.append(titre, creer("span", "detail", detail), demande);
   carte.append(cadre, texte);
-  ajouter(document.getElementById("univers"), carte);
-});
+  ajouter(document.getElementById("gammes"), carte);
+}
 
 // Carrousel 3D : les affiches se déploient en éventail derrière celle de face.
 // Les réglages par écran (--ecart, --suite, --angle, --recul) sont dans style.css.

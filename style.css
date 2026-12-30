@@ -171,11 +171,11 @@ h1 { font-size: clamp(2.75rem, 14vw, 3.75rem); line-height: 0.95; }
 /* Produits */
 main { max-width: 34.5rem; margin-inline: auto; padding: 1.5rem 1.25rem 1.25rem; }
 .aide { margin-top: 0.25rem; color: var(--encre-douce); }
-.vitrine { display: grid; gap: 0.75rem; margin-top: 1rem; }
+.vitrine { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
 .famille {
   position: relative;
   display: grid;
-  grid-template-columns: clamp(6.75rem, 36vw, 8.5rem) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   height: 100%;
   overflow: hidden;
   border-radius: var(--arrondi);
@@ -183,23 +183,25 @@ main { max-width: 34.5rem; margin-inline: auto; padding: 1.5rem 1.25rem 1.25rem;
   color: inherit;
   text-decoration: none;
 }
-.vitrine li:nth-child(odd) .famille { background: var(--bleu-pale); }
-.photo { overflow: hidden; min-height: 6.75rem; }
+.vitrine li:nth-child(4n + 1) .famille, .vitrine li:nth-child(4n) .famille { background: var(--bleu-pale); }
+.photo { overflow: hidden; aspect-ratio: 0.8; }
 .photo img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 65%;
+  object-position: center;
   transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.texte { align-self: center; padding: 0.875rem; }
-.famille strong { display: block; font-size: 1.25rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.texte { display: flex; flex-direction: column; align-items: flex-start; padding: 0.75rem; }
+.famille strong { display: block; font-size: 1.125rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
 .famille .detail { display: block; margin-top: 0.3rem; color: var(--encre-douce); font-size: 0.9375rem; line-height: 1.4; }
 .vers-boutique { color: inherit; text-decoration: inherit; }
 .vers-boutique::after { content: ""; position: absolute; inset: 0; border-radius: var(--arrondi); }
 .vers-boutique:focus-visible { outline: none; }
 .vers-boutique:focus-visible::after { outline: 3px solid var(--bleu); outline-offset: -3px; }
+/* Les boutons d'une même rangée restent alignés en bas. */
+.texte .detail { margin-bottom: 0.6rem; }
 .demande {
   position: relative;
   z-index: 1;
@@ -207,7 +209,7 @@ main { max-width: 34.5rem; margin-inline: auto; padding: 1.5rem 1.25rem 1.25rem;
   align-items: center;
   gap: 0.4rem;
   min-height: 2.75rem;
-  margin-top: 0.6rem;
+  margin-top: auto;
   padding: 0 0.7rem 0 0.55rem;
   border-radius: 0.75rem;
   background: var(--vert);
@@ -220,12 +222,6 @@ main { max-width: 34.5rem; margin-inline: auto; padding: 1.5rem 1.25rem 1.25rem;
 }
 .demande:hover { background: var(--encre); }
 .demande svg { flex: none; width: 1.125rem; height: 1.125rem; }
-.vedette { grid-template-columns: 1fr; }
-/* Le fond blanc des photos de parfums prend la teinte de la carte. */
-.vedette .photo { aspect-ratio: 2.1; min-height: 0; }
-.vedette .photo img { object-fit: contain; object-position: center; mix-blend-mode: multiply; }
-.vedette .texte { padding-top: 0.25rem; }
-.vedette strong { font-size: 1.75rem; }
 .famille:has(.vers-boutique:hover) strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 .famille:hover img { transform: scale(1.04); }
 
@@ -237,15 +233,11 @@ main { max-width: 34.5rem; margin-inline: auto; padding: 1.5rem 1.25rem 1.25rem;
 :focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; }
 .scene :focus-visible, .profil :focus-visible, .equipe :focus-visible { outline-color: var(--blanc); }
 
-/* Tablette et plus : les cartes passent sur deux colonnes. */
+/* Tablette et plus : les gammes passent sur quatre colonnes. */
 @media (min-width: 37.5rem) {
-  .vitrine { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vitrine li:first-child { grid-column: 1 / -1; }
-  .vitrine li:nth-child(4n + 1) .famille, .vitrine li:nth-child(4n) .famille { background: var(--bleu-pale); }
-  .vitrine li:nth-child(4n + 2) .famille, .vitrine li:nth-child(4n + 3) .famille { background: var(--menthe-pale); }
-  .vedette { grid-template-columns: 1.7fr 1fr; }
-  .vedette .photo { aspect-ratio: 2.3; }
-  .vedette .texte { align-self: end; padding: 1.5rem; }
+  .vitrine li:nth-child(8n + 1) .famille, .vitrine li:nth-child(8n + 3) .famille, .vitrine li:nth-child(8n + 6) .famille, .vitrine li:nth-child(8n) .famille { background: var(--bleu-pale); }
+  .vitrine li:nth-child(8n + 2) .famille, .vitrine li:nth-child(8n + 4) .famille, .vitrine li:nth-child(8n + 5) .famille, .vitrine li:nth-child(8n + 7) .famille { background: var(--menthe-pale); }
+  .vitrine { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .equipe { display: grid; grid-template-columns: 1fr auto; gap: 0 2rem; }
   .equipe h2 { font-size: 1.875rem; }
   .equipe .boutons { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
@@ -280,20 +272,7 @@ main { max-width: 34.5rem; margin-inline: auto; padding: 1.5rem 1.25rem 1.25rem;
 
   main { grid-column: 2; width: 100%; max-width: 90rem; margin: 0 auto; padding: 1.75rem clamp(1.5rem, 2.5vw, 2.5rem); }
   .vitrine { gap: 1rem; }
-  .famille { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .photo { aspect-ratio: 1.9; }
-  .texte { align-self: start; padding: 0.9rem 1.25rem 1.1rem; }
-  .vedette { grid-template-columns: 1.7fr 1fr; grid-template-rows: auto; }
-  .vedette .photo { aspect-ratio: 2.4; }
-  .vedette .texte { align-self: end; padding: 1.75rem; }
-  .vedette strong { font-size: 2.25rem; }
   .equipe { margin-top: 1rem; padding: 1.75rem; }
-}
-
-/* Grand écran : les quatre familles tiennent sur une ligne. */
-@media (min-width: 100rem) {
-  .vitrine { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .vedette .photo { aspect-ratio: 3; }
 }
 
 /* Le panneau ne reste fixe que si l'écran est assez haut pour tout montrer. */
