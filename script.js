@@ -2,19 +2,27 @@
    À MODIFIER : les liens et les produits de Christiane.
    Pour changer son portrait, remplacez le fichier photo.jpg.
    ------------------------------------------------------------------ */
-// place : "haut" (gros boutons), "reseaux" (sous les boutons) ou "equipe" (bloc bleu)
-// icone : whatsapp, boutique, equipe, instagram ou facebook
+// La boutique de Christiane : les affiches 3D et les cartes de produits y mènent aussi.
+const BOUTIQUE = "https://www.chogangroupspa.com/referral/CHR4A57CE/FR";
+
+// Numéro WhatsApp Business qui reçoit les demandes (indicatif du pays, sans + ni espaces).
+const WHATSAPP = "33662695606";
+
+// Ouvre une discussion WhatsApp avec un message déjà écrit.
+const ecrire = (message) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+
+// place : "haut" (gros boutons), "reseaux" (sous les boutons), "contact" (sous les réseaux) ou "equipe" (bloc bleu)
+// icone : whatsapp, boutique, equipe, instagram, facebook, telephone ou mail
 const LIENS = [
-  { place: "haut", icone: "whatsapp", nom: "Voir le catalogue WhatsApp", url: "https://wa.me/c/33662695606", plein: true },
-  { place: "haut", icone: "boutique", nom: "Boutique Chogan", url: "https://www.chogangroupspa.com/referral/CHR4A57CE/FR" },
+  { place: "haut", icone: "whatsapp", nom: "Commander sur WhatsApp", url: ecrire("Bonjour Christiane, je suis intéressé(e) par vos produits Chogan. Pouvons-nous en discuter ?"), plein: true },
+  { place: "haut", icone: "boutique", nom: "Boutique Chogan", url: BOUTIQUE },
   { place: "haut", icone: "equipe", nom: "Devenir consultant(e)", url: "https://www.chogangroupspa.com/registration_consultant/CHR4A57CE" },
   { place: "reseaux", icone: "instagram", nom: "Instagram", url: "https://www.instagram.com/christianebasse" },
   { place: "reseaux", icone: "facebook", nom: "Facebook", url: "https://www.facebook.com/share/1AbCP5Vys5/" },
+  { place: "contact", icone: "telephone", nom: "+33 6 62 69 56 06", url: "tel:+33662695606" },
+  { place: "contact", icone: "mail", nom: "christianebasse26@outlook.fr", url: "mailto:christianebasse26@outlook.fr" },
   { place: "equipe", icone: "equipe", nom: "Devenir consultant(e)", url: "https://www.chogangroupspa.com/registration_consultant/CHR4A57CE", plein: true }
 ];
-
-// Numéro qui reçoit les demandes de la vitrine (indicatif du pays, sans + ni espaces).
-const WHATSAPP = "33662695606";
 
 // Pour changer une photo, remplacez le fichier ou son nom. La première famille est mise en avant.
 const UNIVERS = [
@@ -49,6 +57,8 @@ const PRODUITS = [
 /* ------------------------------------------------------------------ */
 
 const ICONES = {
+  telephone: '<path d="M6 3.500h3l1.500 4.500-2 1.500a11 11 0 0 0 6 6l1.500-2 4.500 1.500v3a2.500 2.500 0 0 1-2.700 2.500A16.500 16.500 0 0 1 3.500 6.200 2.500 2.500 0 0 1 6 3.500z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 7.500l8.500 6 8.500-6"/>',
   whatsapp: '<path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.2c-.4 3.6 3.200 7.300 6.800 6.900l.6-1.900-2.200-1-1 .9a5 5 0 0 1-2.200-2.200l.9-1-1-2.200z"/>',
   instagram: '<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.900 7.100h.01"/>',
   boutique: '<path d="M5 8h14l1 12.500H4z"/><path d="M8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/>',
@@ -66,9 +76,17 @@ function creer(balise, classe, texte) {
 function creerLien(url, classe) {
   const lien = creer("a", classe);
   lien.href = url;
-  lien.target = "_blank";
-  lien.rel = "noopener noreferrer";
+  if (url.startsWith("http")) {
+    lien.target = "_blank";
+    lien.rel = "noopener noreferrer";
+  }
   return lien;
+}
+
+function remplir(lien, icone, nom) {
+  lien.innerHTML =
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[icone]}</svg>`;
+  lien.append(creer("span", "", nom));
 }
 
 function ajouter(liste, contenu, avant = null) {
@@ -80,52 +98,55 @@ function ajouter(liste, contenu, avant = null) {
 const boutonPartager = document.getElementById("partager");
 
 for (const { place, icone, nom, url, plein } of LIENS) {
-  const reseau = place === "reseaux";
+  const reseau = place === "reseaux" || place === "contact";
   const lien = creerLien(url, reseau ? "reseau" : plein ? "bouton plein" : "bouton");
-  lien.innerHTML =
-    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[icone]}</svg>`;
-  lien.append(creer("span", "", nom));
+  remplir(lien, icone, nom);
   // « Partager » reste en dernier dans la ligne des réseaux.
-  ajouter(document.getElementById(`liens-${place}`), lien, reseau ? boutonPartager.parentElement : null);
+  ajouter(document.getElementById(`liens-${place}`), lien, place === "reseaux" ? boutonPartager.parentElement : null);
 }
 
 UNIVERS.forEach(({ nom, detail, photo }, rang) => {
-  const message = `Bonjour Christiane, je m'intéresse à cette famille de produits Chogan : ${nom}.`;
-  const carte = creerLien(
-    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`,
-    rang === 0 ? "famille vedette" : "famille"
-  );
+  const carte = creer("div", rang === 0 ? "famille vedette" : "famille");
   const cadre = creer("div", "photo");
   const image = creer("img");
   image.alt = "";
   image.src = photo;
   cadre.append(image);
   const texte = creer("div", "texte");
-  texte.append(creer("strong", "", nom), creer("span", "detail", detail));
+  // Le lien du titre couvre toute la carte et ouvre la boutique ; le bouton ouvre WhatsApp.
+  const titre = creer("strong");
+  const boutique = creerLien(BOUTIQUE, "vers-boutique");
+  boutique.textContent = nom;
+  titre.append(boutique);
+  const demande = creerLien(ecrire(`Bonjour Christiane, je suis intéressé(e) par vos produits Chogan : ${nom}. Pouvons-nous en discuter ?`), "demande");
+  remplir(demande, "whatsapp", "Je suis intéressé(e)");
+  demande.setAttribute("aria-label", `Je suis intéressé(e) par ${nom} : écrire à Christiane sur WhatsApp`);
+  texte.append(titre, creer("span", "detail", detail), demande);
   carte.append(cadre, texte);
   ajouter(document.getElementById("univers"), carte);
 });
 
-// Carrousel 3D : les produits sont posés sur un anneau qui tourne.
+// Carrousel 3D : les affiches se déploient en éventail derrière celle de face.
+// Les réglages par écran (--ecart, --suite, --angle, --recul) sont dans style.css.
 function lancerCarrousel() {
   const scene = document.getElementById("scene");
   const anneau = document.getElementById("anneau");
   const legende = document.getElementById("legende");
+  const commander = document.getElementById("commander");
+  remplir(commander, "whatsapp", "Je suis intéressé(e)");
   const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const total = PRODUITS.length;
-  const pas = (2 * Math.PI) / total;
 
   const cartes = PRODUITS.map(({ nom, photo }, rang) => {
-    const message = `Bonjour Christiane, je m'intéresse à ce produit Chogan : ${nom}.`;
-    const lien = creerLien(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`, "piece");
-    lien.setAttribute("aria-label", `${nom} : m’écrire sur WhatsApp`);
+    const lien = creerLien(BOUTIQUE, "piece");
+    lien.setAttribute("aria-label", `${nom} : ouvrir la boutique Chogan`);
     const image = creer("img");
     image.alt = "";
     image.src = `vitrine/${photo}`;
     const voile = creer("span", "voile");
     lien.append(image, voile);
     lien.addEventListener("click", (evenement) => {
-      // Une carte de côté vient d'abord devant ; seule celle de face ouvre WhatsApp.
+      // Une carte de côté vient d'abord devant ; seule celle de face ouvre la boutique.
       if (glisse || rang !== devant) evenement.preventDefault();
       if (!glisse && rang !== devant) aller(ecart(rang, cible));
     });
@@ -133,13 +154,14 @@ function lancerCarrousel() {
     return { ligne: lien.parentElement, lien, voile };
   });
 
-  let position = calme ? 0 : -5; // l'anneau arrive en tournant
+  let position = calme ? 0 : -5; // les affiches défilent à l'arrivée
   let cible = 0;
   let devant = -1;
-  let rayon = 0;
+  let reglages = {};
   let glisse = false;
   let depart = null;
   let trame = 0;
+  let avant = 0;
 
   // Distance la plus courte, en nombre de cartes, entre une carte et une position.
   function ecart(rang, reference) {
@@ -147,37 +169,59 @@ function lancerCarrousel() {
     return brut > total / 2 ? brut - total : brut;
   }
 
-  function dessiner() {
+  function dessiner(instant) {
     trame = 0;
+    // Même vitesse sur tous les appareils, rapides ou lents.
+    const duree = Math.min(0.1, (instant - avant) / 1000);
+    avant = instant;
     const reste = cible - position;
-    position = calme || Math.abs(reste) < 0.001 ? cible : position + reste * (depart ? 0.35 : 0.075);
+    position = calme || Math.abs(reste) < 0.001 ? cible : position + reste * (1 - Math.exp(-duree * (depart ? 26 : 4.7)));
 
     cartes.forEach(({ ligne, voile }, rang) => {
       const distance = ecart(rang, position);
       const loin = Math.abs(distance);
-      const avance = Math.max(0, 1 - loin) * rayon * 0.05;
+      const pres = Math.min(1, loin);
+      const suite = Math.max(0, loin - 1);
+      const cote = Math.sign(distance);
+      const { largeur, ecart: premier, suite: suivantes, angle, recul } = reglages;
+      const x = cote * largeur * (pres * premier + suite * suivantes);
+      const z = -largeur * recul * (pres + suite * 0.55);
       ligne.style.visibility = loin > 4.2 ? "hidden" : "visible";
       ligne.style.transform =
-        `translate(-50%, -50%) translateZ(${-rayon}px) rotateY(${distance * pas}rad) translateZ(${rayon + avance}px)`;
-      voile.style.opacity = Math.min(0.8, loin * 0.24);
+        `translate(-50%, -50%) translate3d(${x}px, 0, ${z}px) rotateY(${-cote * pres * angle}deg)`;
+      voile.style.opacity = Math.min(0.75, loin * 0.2);
     });
 
     const face = ((Math.round(position) % total) + total) % total;
     if (face !== devant) {
       devant = face;
-      legende.textContent = PRODUITS[face].nom;
-      cartes.forEach(({ lien }, rang) => { lien.tabIndex = rang === face ? 0 : -1; });
+      const { nom } = PRODUITS[face];
+      legende.textContent = nom;
+      commander.href = ecrire(`Bonjour Christiane, je suis intéressé(e) par ce produit Chogan : ${nom}. Est-il disponible ?`);
+      commander.setAttribute("aria-label", `Je suis intéressé(e) par ${nom} : écrire à Christiane sur WhatsApp`);
+      cartes.forEach(({ lien }, rang) => { 
+        lien.tabIndex = rang === face ? 0 : -1;
+        lien.classList.toggle("face", rang === face);
+      });
     }
     if (position !== cible) demander();
   }
 
   function demander() {
-    if (!trame) trame = requestAnimationFrame(dessiner);
+    if (trame) return;
+    trame = requestAnimationFrame(dessiner);
   }
 
   function mesurer() {
-    // Écart entre deux cartes voisines : un peu plus que la largeur d'une affiche.
-    rayon = (anneau.clientHeight * 0.82) / pas;
+    const style = getComputedStyle(scene);
+    const lire = (nom) => parseFloat(style.getPropertyValue(`--${nom}`));
+    reglages = {
+      largeur: anneau.clientHeight * 0.75,
+      ecart: lire("ecart"),
+      suite: lire("suite"),
+      angle: lire("angle"),
+      recul: lire("recul")
+    };
     demander();
   }
 
@@ -215,7 +259,7 @@ function lancerCarrousel() {
     const trajet = evenement.clientX - depart.x;
     if (Math.abs(trajet) > 6) glisse = true;
     if (!glisse) return;
-    cible = depart.cible - trajet / (anneau.clientHeight * 0.6);
+    cible = depart.cible - trajet / (anneau.clientHeight * 0.5);
     demander();
   });
   for (const fin of ["pointerup", "pointercancel"]) {
