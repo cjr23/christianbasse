@@ -16,8 +16,21 @@
 </head>
 <body>
   <div class="page">
+    <section id="scene" class="scene" aria-label="Produits en vedette" hidden>
+      <ul id="anneau" class="anneau"></ul>
+      <div class="commandes">
+        <button id="precedent" type="button" aria-label="Produit précédent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <p id="legende"></p>
+        <button id="suivant" type="button" aria-label="Produit suivant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
     <header class="profil">
-      <img id="photo" class="portrait" src="photo.jpg" alt="Portrait de Christiane Basse" width="612" height="706">
+      <img id="photo" class="portrait" src="photo.jpg" alt="Portrait de Christiane Basse" width="945" height="843">
       <div class="contenu">
         <h1>Christiane Basse</h1>
         <p class="role">Consultante Chogan</p>

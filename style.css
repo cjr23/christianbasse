@@ -3,6 +3,7 @@
   --encre: #0b2a22;
   --encre-douce: #48625a;
   --vert: #0c5a40;
+  --nuit: #04231a;
   --menthe: #a5e3c6;
   --menthe-pale: #dff3e9;
   --bleu: #1549a6;
@@ -24,6 +25,79 @@ ul { padding: 0; list-style: none; }
 h1, h2 { font-weight: 700; letter-spacing: -0.035em; text-wrap: balance; }
 h2 { font-size: clamp(1.875rem, 4vw, 2.75rem); line-height: 1.08; }
 
+/* Carrousel 3D */
+.scene {
+  --hauteur: clamp(15rem, 38vh, 20rem);
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 2rem 0 1rem;
+  background: radial-gradient(75% 60% at 50% 42%, #17765a, transparent), var(--nuit);
+  color: var(--blanc);
+  perspective: 1200px;
+  perspective-origin: 50% 35%;
+}
+.scene[hidden] { display: none; }
+.anneau {
+  position: relative;
+  height: var(--hauteur);
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease-out;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.anneau:active { cursor: grabbing; }
+.anneau li { position: absolute; top: 50%; left: 50%; transform-style: preserve-3d; will-change: transform; }
+.piece { --epaisseur: 14px; position: relative; display: block; transform-style: preserve-3d; -webkit-touch-callout: none; }
+.piece img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: var(--hauteur);
+  -webkit-box-reflect: below 6px linear-gradient(transparent 78%, rgb(0 0 0 / 0.35));
+}
+.voile { position: absolute; inset: 0; background: var(--nuit); opacity: 0; pointer-events: none; }
+/* Les tranches donnent de l'épaisseur aux affiches. */
+.piece::before, .piece::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--epaisseur);
+  background: linear-gradient(#f0d48a, #8d6526 55%, #d9b562);
+  transform: rotateY(90deg);
+  transform-origin: left;
+}
+.piece::after { left: 100%; }
+.commandes {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding: 0 1rem;
+}
+.commandes p { flex: 0 1 19rem; min-height: 3rem; display: grid; place-content: center; text-align: center; font-weight: 600; text-wrap: balance; }
+.commandes button {
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.13);
+  color: inherit;
+  cursor: pointer;
+}
+.commandes button:hover { background: var(--blanc); color: var(--encre); }
+.commandes svg { width: 1.375rem; height: 1.375rem; }
+
 /* Profil : le portrait se fond dans le panneau vert */
 .profil { position: relative; background: var(--vert); color: var(--blanc); }
 .portrait {
@@ -32,8 +106,8 @@ h2 { font-size: clamp(1.875rem, 4vw, 2.75rem); line-height: 1.08; }
   height: 25rem;
   object-fit: cover;
   object-position: 50% 12%;
-  -webkit-mask-image: linear-gradient(#000 62%, transparent);
-  mask-image: linear-gradient(#000 62%, transparent);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
 }
 .contenu { position: relative; max-width: 32rem; margin: -5.5rem auto 0; padding: 0 1.25rem 1.75rem; }
 h1 { font-size: clamp(2.75rem, 14vw, 3.75rem); line-height: 0.95; }
@@ -121,16 +195,17 @@ main { max-width: 34.5rem; margin-inline: auto; padding: 2.5rem 1.25rem 1.25rem;
 .equipe .bouton { justify-content: center; }
 
 :focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; }
-.profil :focus-visible, .equipe :focus-visible { outline-color: var(--blanc); }
+.scene :focus-visible, .profil :focus-visible, .equipe :focus-visible { outline-color: var(--blanc); }
 
 @media (min-width: 60rem) {
   .page { display: grid; grid-template-columns: clamp(24rem, 34vw, 34rem) minmax(0, 1fr); }
-  .profil { min-height: 100vh; }
+  .scene { --hauteur: clamp(18rem, 48vh, 28rem); grid-column: 2; padding-top: 3rem; }
+  .profil { grid-column: 1; grid-row: 1 / span 2; min-height: 100vh; }
   .portrait { height: clamp(22rem, 100vh - 29rem, 40vw); object-position: 50% 20%; }
   .contenu { width: 100%; margin-top: -4rem; padding: 0 2.25rem 1.25rem; }
   h1 { font-size: 3.5rem; }
 
-  main { width: 100%; max-width: 72rem; margin: 0 auto; padding: 3.5rem clamp(2rem, 4vw, 4rem); }
+  main { grid-column: 2; width: 100%; max-width: 72rem; margin: 0 auto; padding: 3.5rem clamp(2rem, 4vw, 4rem); }
   .vitrine { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
   .vitrine li:first-child { grid-column: 1 / -1; }
   .famille { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
@@ -154,6 +229,6 @@ main { max-width: 34.5rem; margin-inline: auto; padding: 2.5rem 1.25rem 1.25rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .photo img { transition: none; }
+  .photo img, .anneau { transition: none; }
   .famille:hover img { transform: none; }
 }
